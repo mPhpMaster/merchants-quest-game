@@ -1,0 +1,293 @@
+/* Base styles are handled by Tailwind CSS utility classes */
+
+/* The game uses Tailwind CSS classes directly in the JSX, so there's no separate CSS file needed. */
+
+/* However, here are the equivalent custom CSS rules if you wanted to use them: */
+
+body {
+  flex-flow: column;
+}
+
+/* Container */
+.game-container {
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(to bottom right, #78350f, #a16207, #c2410c);
+  padding: 1rem;
+  overflow: auto;
+}
+
+.max-container {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+/* Menu Screen */
+.menu-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  color: white;
+}
+
+.menu-title {
+  font-size: 6rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  color: #fde047;
+}
+
+.menu-subtitle {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.info-box {
+  background-color: rgba(0, 0, 0, 0.6);
+  border-radius: 0.5rem;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  max-width: 42rem;
+  border: 4px solid #eab308;
+}
+
+/* Buttons */
+.start-button {
+  background-color: #eab308;
+  color: black;
+  font-weight: bold;
+  font-size: 2rem;
+  padding: 1.5rem 4rem;
+  border-radius: 0.5rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.start-button:hover {
+  background-color: #ca8a04;
+  transform: scale(1.1);
+}
+
+.start-button:active {
+  transform: scale(0.95);
+}
+
+/* Game UI */
+.stats-header {
+  background-color: rgba(0, 0, 0, 0.7);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.health-bar-container {
+  width: 10rem;
+  height: 1rem;
+  background-color: #374151;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.health-bar {
+  height: 100%;
+  transition: all 0.3s;
+}
+
+.health-bar.high {
+  background-color: #22c55e;
+}
+
+.health-bar.medium {
+  background-color: #eab308;
+}
+
+.health-bar.low {
+  background-color: #ef4444;
+}
+
+/* Message Banner */
+.message-banner {
+  background-color: #eab308;
+  color: black;
+  font-weight: bold;
+  text-align: center;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  font-size: 1.25rem;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Event Card */
+.event-card {
+  background-color: rgba(88, 28, 135, 0.8);
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  border: 4px solid #c084fc;
+}
+
+.event-title {
+  font-size: 1.875rem;
+  font-weight: bold;
+  margin-bottom: 0.75rem;
+}
+
+.event-description {
+  font-size: 1.125rem;
+  margin-bottom: 1rem;
+}
+
+/* Choice Buttons */
+.choice-button {
+  width: 100%;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  font-weight: bold;
+  font-size: 1.125rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.choice-button.enabled {
+  background-color: #ca8a04;
+}
+
+.choice-button.enabled:hover {
+  background-color: #a16207;
+  transform: scale(1.05);
+}
+
+.choice-button.enabled:active {
+  transform: scale(0.95);
+}
+
+.choice-button.disabled {
+  background-color: #4b5563;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Business Cards */
+.business-card {
+  padding: 1rem;
+  border-radius: 0.5rem;
+  text-align: left;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.business-card.available {
+  background-color: #1d4ed8;
+}
+
+.business-card.available:hover {
+  background-color: #1e40af;
+  transform: scale(1.05);
+}
+
+.business-card.unavailable {
+  background-color: #374151;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* End Day Button */
+.end-day-button {
+  width: 100%;
+  margin-top: 1.5rem;
+  background-color: #ea580c;
+  color: white;
+  font-weight: bold;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  font-size: 1.5rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.end-day-button:hover {
+  background-color: #c2410c;
+  transform: scale(1.05);
+}
+
+.end-day-button:active {
+  transform: scale(0.95);
+}
+
+/* Inventory Item */
+.inventory-item {
+  background-color: rgba(0, 0, 0, 0.4);
+  padding: 0.5rem;
+  border-radius: 0.25rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Game Over Screen */
+.game-over-title {
+  font-size: 6rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  color: #ef4444;
+}
+
+.final-stats-box {
+  background-color: rgba(0, 0, 0, 0.7);
+  border-radius: 0.5rem;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  max-width: 28rem;
+  border: 4px solid #ef4444;
+}
+
+.new-high-score {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background-color: rgba(202, 138, 4, 0.4);
+  border-radius: 0.25rem;
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Responsive breakpoints */
+@media (min-width: 768px) {
+  .menu-title {
+    font-size: 8rem;
+  }
+
+  .menu-subtitle {
+    font-size: 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+
+  /* Grid layout for desktop */
+  .game-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .game-grid-main {
+    grid-column: span 2;
+  }
+}
